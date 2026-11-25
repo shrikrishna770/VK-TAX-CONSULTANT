@@ -11,12 +11,9 @@ export const SITE = {
   foundingYear: 2024,
   tagline: "GST, Income Tax, TDS, Payroll & Accounting services in Ghaziabad",
   email: "vktaxconsultants2024@gmail.com",
-  phones: [
-    { display: "+91 98731 00068", tel: "+919873100068" },
-    { display: "+91 98731 08188", tel: "+919873108188" },
-  ],
+  phones: [{ display: "+91 98731 08188", tel: "+919873108188" }],
   // TODO(client): confirm this number is on WhatsApp.
-  whatsapp: "919873100068",
+  whatsapp: "919873108188",
   address: {
     // TODO(client): full street address (shop/plot no., landmark) and correct PIN code.
     street: "Khora Colony",
