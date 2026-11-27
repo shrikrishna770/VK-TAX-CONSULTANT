@@ -7,7 +7,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingContact from "../components/FloatingContact";
 import useReveal from "../lib/useReveal";
-import { GA_ID, trackPageview } from "../lib/analytics";
+import { GA_ID, GTM_ID, trackPageview } from "../lib/analytics";
 
 import "../styles/globals.css";
 
@@ -32,6 +32,14 @@ export default function App({ Component, pageProps }) {
 
   return (
     <div className={`${inter.variable} ${playfair.variable} site`}>
+      {GTM_ID && (
+        <>
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
+          </Script>
+          <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+        </>
+      )}
       {GA_ID && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

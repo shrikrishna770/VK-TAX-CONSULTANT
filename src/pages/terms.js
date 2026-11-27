@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "../components/Seo";
+import Seo, { breadcrumbSchema } from "../components/Seo";
 import PageHero from "../components/PageHero";
 import { SITE } from "../data/site";
 
@@ -11,6 +11,7 @@ export default function Terms() {
         title="Terms of Engagement | VK Tax Consultant"
         description="Terms governing the use of the VK Tax Consultant website and engagement for services."
         path="/terms"
+        jsonLd={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Terms of Engagement", path: "/terms" }])}
       />
       <PageHero eyebrow="Legal" title="Terms of Engagement">Last updated: November 2026</PageHero>
 

@@ -4,18 +4,40 @@
   border: 1px solid var(--border);
   padding: 2rem;
   border-radius: var(--radius-xl);
-  transition: all 0.3s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
   position: relative;
+  overflow: hidden;
   height: 100%;
 
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(47, 126, 174, 0.11),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
   &:hover {
-    border-color: rgba(47, 126, 174, 0.3);
+    transform: translateY(-4px);
+    border-color: rgba(47, 126, 174, 0.35);
+    box-shadow: var(--shadow-sm);
+
+    &::before {
+      opacity: 1;
+    }
 
     .service-icon-box {
       background: var(--accent);
       color: var(--navy);
+      transform: scale(1.06);
     }
-    
+
     .service-btn {
       gap: 0.75rem;
     }

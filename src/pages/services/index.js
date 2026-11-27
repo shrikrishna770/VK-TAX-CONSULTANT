@@ -4,15 +4,16 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 import Seo, { breadcrumbSchema } from "../../components/Seo";
 import PageHero from "../../components/PageHero";
 import ServiceIcon from "../../components/icons";
+import ServiceSearch from "../../components/ServiceSearch";
 import Pricing from "../../components/Pricing";
-import { SERVICES } from "../../data/site";
+import { SERVICES, SERVICE_CATEGORIES } from "../../data/site";
 
 export default function Services() {
   return (
     <div className="services-page">
       <Seo
-        title="GST, Income Tax, TDS, Payroll & Accounting Services | VK Tax Consultant"
-        description="Explore GST registration & returns, ITR filing, TDS compliance, payroll and accounting services from VK Tax Consultant in Ghaziabad."
+        title="Startup, Registrations, GST, Income Tax & Compliance | VK Tax Consultant"
+        description="Explore startup incorporation, MSME Udyam, GST registration & returns, ITR filing, TDS, payroll and compliance services from VK Tax Consultant in Ghaziabad & India."
         path="/services"
         jsonLd={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])}
       />
@@ -32,6 +33,7 @@ export default function Services() {
 
       <section className="detailed-services">
         <div className="container">
+          <ServiceSearch />
           <div className="services-grid-large">
             {SERVICES.map((s, i) => (
               <article key={s.slug} className="service-item-card reveal" style={{ "--delay": `${i * 0.08}s` }}>
@@ -60,11 +62,45 @@ export default function Services() {
                 <Link href="/contact#consultation" className="primary-button">
                   Book a Consultation
                 </Link>
-                <Link href="/resources#checklists" className="secondary-button">
-                  Document Checklists
+                <Link href="/services#directory" className="secondary-button">
+                  Browse All Categories
                 </Link>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="service-directory" id="directory">
+        <div className="container">
+          <div className="directory-header reveal">
+            <h2>All Services by Category</h2>
+            <p>Browse our full list of startup, registration, GST, income tax and compliance services.</p>
+          </div>
+          <div className="directory-grid">
+            {SERVICE_CATEGORIES.map((cat) => (
+              <div key={cat.id} className="directory-card reveal">
+                <h3>
+                  <ServiceIcon name={cat.icon} size={20} />
+                  {cat.title}
+                </h3>
+                <ul>
+                  {cat.items.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={`/services/${item.slug}`}>
+                        <span>{item.title}</span>
+                        <span className="directory-link-meta">
+                          {item.pricing?.startingFrom && (
+                            <span className="directory-price-pill">{item.pricing.startingFrom}</span>
+                          )}
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

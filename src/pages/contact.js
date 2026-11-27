@@ -5,7 +5,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Navigation } from "lucide-re
 
 import Seo, { businessSchema, breadcrumbSchema } from "../components/Seo";
 import LeadForm from "../components/LeadForm";
-import { SITE, SERVICES, getService, fullAddress, mapsEmbedUrl, mapsDirectionsUrl, whatsappUrl } from "../data/site";
+import { SITE, SERVICE_CATEGORIES, getService, fullAddress, mapsEmbedUrl, mapsDirectionsUrl, whatsappUrl } from "../data/site";
 
 export default function Contact() {
   // Service pages link here with ?service=<slug> to preselect the dropdown.
@@ -132,11 +132,14 @@ export default function Contact() {
         <section className="contact-services reveal" aria-label="Services we can help with">
           <p>We can help with</p>
           <ul>
-            {SERVICES.map((svc) => (
+            {SERVICE_CATEGORIES.flatMap((cat) => cat.items.slice(0, 2)).map((svc) => (
               <li key={svc.slug}>
                 <Link href={`/services/${svc.slug}`}>{svc.title}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/services">View all 60+ services &rarr;</Link>
+            </li>
           </ul>
         </section>
       </div>

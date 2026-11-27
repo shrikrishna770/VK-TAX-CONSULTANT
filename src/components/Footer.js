@@ -41,6 +41,9 @@ export default function Footer() {
                   <Link href={`/services/${s.slug}`}>{s.title}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/services" className="accent-link">All 60+ Services &rarr;</Link>
+              </li>
             </ul>
           </div>
 
@@ -48,7 +51,7 @@ export default function Footer() {
             <p className="footer-heading">Company</p>
             <ul className="footer-list">
               <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/resources">Tax Calendar &amp; Checklists</Link></li>
+              <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/#faq">FAQs</Link></li>
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
               <li><Link href="/terms">Terms of Engagement</Link></li>

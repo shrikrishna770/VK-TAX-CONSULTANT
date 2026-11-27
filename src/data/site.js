@@ -7,10 +7,10 @@
 
 export const SITE = {
   name: "VK Tax Consultant",
-  url: "https://vktaxconsultant.com",
+  url: "https://vktaxconsultant.in",
   foundingYear: 2024,
-  tagline: "GST, Income Tax, TDS, Payroll & Accounting services in Ghaziabad",
-  email: "vktaxconsultants2024@gmail.com",
+  tagline: "Startup incorporation, GST, Income Tax, MCA & Accounting services in Ghaziabad & across India",
+  email: "info@vktaxconsultant.com",
   phones: [{ display: "+91 98731 08188", tel: "+919873108188" }],
   // TODO(client): confirm this number is on WhatsApp.
   whatsapp: "919873108188",
@@ -177,7 +177,13 @@ export const SERVICES = [
   },
 ];
 
-export const getService = (slug) => SERVICES.find((s) => s.slug === slug);
+import { SERVICE_CATEGORIES, CATALOG_SERVICES } from "./servicesCatalog";
+
+export { SERVICE_CATEGORIES, CATALOG_SERVICES };
+
+export const ALL_SERVICES = [...SERVICES, ...CATALOG_SERVICES];
+
+export const getService = (slug) => ALL_SERVICES.find((s) => s.slug === slug);
 
 // TODO(client): review wording. Kept general and factual; thresholds/dates change — keep current.
 export const FAQS = [
@@ -210,27 +216,27 @@ export const FAQS = [
 // TODO(client): fill in prices (e.g. "₹1,499") or leave null to show "Get a quote".
 export const PRICING = [
   {
-    name: "Individual",
-    price: null,
+    name: "Individual & Salaried",
+    price: "₹799",
     unit: "per return",
-    description: "For salaried individuals and simple income profiles.",
-    features: ["ITR filing", "Deduction review", "Form 26AS / AIS reconciliation", "Notice support"],
+    description: "For salaried individuals, freelancers and investors.",
+    features: ["ITR e-filing (ITR-1 to ITR-4)", "Deduction & Form 16 review", "Form 26AS / AIS reconciliation", "Notice & refund support"],
     highlighted: false,
   },
   {
     name: "Business Compliance",
-    price: null,
+    price: "₹2,499",
     unit: "per month",
-    description: "For small businesses that need regular GST and TDS filings.",
-    features: ["GST returns (GSTR-1 & 3B)", "TDS computation & returns", "Bookkeeping", "Dedicated point of contact"],
+    description: "For proprietorships, firms & SMEs needing regular GST and TDS.",
+    features: ["GST returns (GSTR-1 & 3B)", "TDS computation & quarterly returns", "Bookkeeping & bank reconciliation", "Dedicated consultant support"],
     highlighted: true,
   },
   {
-    name: "Growth",
-    price: null,
+    name: "Growth & Corporate",
+    price: "₹4,999",
     unit: "per month",
-    description: "For growing teams that need payroll and reporting as well.",
-    features: ["Everything in Business Compliance", "Payroll, PF & ESIC", "Monthly MIS reports", "Annual filings & GSTR-9"],
+    description: "For Pvt Ltd companies, LLPs & growing teams.",
+    features: ["Everything in Business Compliance", "Payroll, PF, ESIC & PT filings", "MCA annual filings (AOC-4 / MGT-7)", "Monthly MIS & GSTR-9 annual return"],
     highlighted: false,
   },
 ];

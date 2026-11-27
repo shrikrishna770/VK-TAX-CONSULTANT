@@ -13,7 +13,14 @@ export default function Seo({ title, description, path = "/", image = "/og-image
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-      {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
+      {noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <>
+          <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+          <link rel="canonical" href={url} />
+        </>
+      )}
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={SITE.name} />
@@ -22,6 +29,7 @@ export default function Seo({ title, description, path = "/", image = "/og-image
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:alt" content={title} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
 
@@ -29,6 +37,7 @@ export default function Seo({ title, description, path = "/", image = "/og-image
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={title} />
 
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -60,7 +69,11 @@ export function businessSchema() {
       ...(SITE.address.postalCode ? { postalCode: SITE.address.postalCode } : {}),
       addressCountry: SITE.address.country,
     },
-    areaServed: { "@type": "City", name: "Ghaziabad" },
+    areaServed: [
+      { "@type": "City", name: "Ghaziabad" },
+      { "@type": "Country", name: "India" },
+    ],
+    priceRange: "₹₹",
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: SITE.hours.days,
@@ -79,6 +92,32 @@ export function faqSchema(faqs) {
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${SITE.url}/#business` },
+  };
+}
+
+export function howToSchema(name, description, steps) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.title,
+      text: s.detail,
     })),
   };
 }

@@ -1,6 +1,6 @@
-import { FileCheck, Calculator, ShieldCheck, Users, BarChart3 } from "lucide-react";
+import { FileCheck, Calculator, ShieldCheck, Users, BarChart3, Building2, BadgeCheck, Award, Landmark } from "lucide-react";
 
-const ICONS = { FileCheck, Calculator, ShieldCheck, Users, BarChart3 };
+const ICONS = { FileCheck, Calculator, ShieldCheck, Users, BarChart3, Building2, BadgeCheck, Award, Landmark };
 
 export default function ServiceIcon({ name, size = 28 }) {
   const Icon = ICONS[name] || FileCheck;

@@ -2,7 +2,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { Send, CheckCircle2, Phone, MessageCircle } from "lucide-react";
-import { SERVICES, SITE, whatsappUrl } from "../data/site";
+import { SERVICES, SERVICE_CATEGORIES, SITE, whatsappUrl } from "../data/site";
 import { trackEvent } from "../lib/analytics";
 
 /**
@@ -51,6 +51,8 @@ export default function LeadForm({ idPrefix = "lead", withMessage = false, submi
         return;
       }
       setErrors(json.errors || {});
+      const firstBad = ["fullName", "phone", "email", "service", "message", "consent"].find((k) => json.errors?.[k]);
+      if (firstBad) setTimeout(() => document.getElementById(id(firstBad))?.focus(), 0);
       setServerMessage(json.message || "Something went wrong.");
       setStatus("error");
     } catch {
@@ -126,10 +128,21 @@ export default function LeadForm({ idPrefix = "lead", withMessage = false, submi
             <option value="" disabled>
               Select a service
             </option>
-            {SERVICES.map((s) => (
-              <option key={s.slug} value={s.title}>
-                {s.title}
-              </option>
+            <optgroup label="Core Services">
+              {SERVICES.map((s) => (
+                <option key={s.slug} value={s.title}>
+                  {s.title}
+                </option>
+              ))}
+            </optgroup>
+            {SERVICE_CATEGORIES.map((cat) => (
+              <optgroup key={cat.id} label={cat.title}>
+                {cat.items.map((item) => (
+                  <option key={item.slug} value={item.title}>
+                    {item.title}
+                  </option>
+                ))}
+              </optgroup>
             ))}
             <option value="Other / Not sure">Other / Not sure</option>
           </select>
@@ -141,6 +154,7 @@ export default function LeadForm({ idPrefix = "lead", withMessage = false, submi
         <div className="lead-field">
           <label htmlFor={id("message")}>Your message (optional)</label>
           <textarea {...fieldProps("message")} rows={5} maxLength={2000} placeholder="Briefly describe your requirement…" />
+          {fieldError("message")}
         </div>
       )}
 

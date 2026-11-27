@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "../components/Seo";
+import Seo, { breadcrumbSchema } from "../components/Seo";
 import PageHero from "../components/PageHero";
 import { SITE } from "../data/site";
 
@@ -11,6 +11,7 @@ export default function PrivacyPolicy() {
         title="Privacy Policy | VK Tax Consultant"
         description="How VK Tax Consultant collects, uses and protects personal information submitted through this website."
         path="/privacy-policy"
+        jsonLd={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy-policy" }])}
       />
       <PageHero eyebrow="Legal" title="Privacy Policy">Last updated: November 2026</PageHero>
 

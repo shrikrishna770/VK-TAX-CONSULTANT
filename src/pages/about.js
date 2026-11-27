@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Shield, Clock, TrendingUp, Lock, Search, Layers, CheckCircle, CheckCircle2 } from "lucide-react";
 
 import Seo, { breadcrumbSchema } from "../components/Seo";
-import { SITE, SERVICES } from "../data/site";
+import { SITE, CATALOG_SERVICES, SERVICE_CATEGORIES } from "../data/site";
 
 const PROCESS = [
   {
@@ -90,8 +90,12 @@ export default function About() {
               </p>
               <div className="stats-row">
                 <div className="stat-item">
-                  <div className="stat-value">{SERVICES.length}</div>
-                  <div className="stat-label">Core Services</div>
+                  <div className="stat-value">{CATALOG_SERVICES.length}+</div>
+                  <div className="stat-label">Specialized Services</div>
+                </div>
+                <div className="stat-item">
+                  <div className="stat-value">{SERVICE_CATEGORIES.length}</div>
+                  <div className="stat-label">Practice Areas</div>
                 </div>
                 <div className="stat-item">
                   <div className="stat-value">6 days</div>
@@ -103,12 +107,12 @@ export default function About() {
             <div className="handle-card reveal">
               <h3>What we take care of</h3>
               <ul>
-                {SERVICES.map((svc) => (
-                  <li key={svc.slug}>
+                {SERVICE_CATEGORIES.map((cat) => (
+                  <li key={cat.id}>
                     <CheckCircle2 size={20} aria-hidden="true" />
                     <div>
-                      <strong>{svc.title}</strong>
-                      <span>{svc.features.slice(0, 2).join(" · ")}</span>
+                      <strong>{cat.title}</strong>
+                      <span>{cat.items.slice(0, 3).map((i) => i.title).join(" · ")}</span>
                     </div>
                   </li>
                 ))}
