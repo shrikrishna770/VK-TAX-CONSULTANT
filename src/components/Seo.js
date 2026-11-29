@@ -4,7 +4,7 @@ import { SITE } from "../data/site";
 /**
  * Per-page SEO tags: title, description, canonical, Open Graph, Twitter and optional JSON-LD.
  */
-export default function Seo({ title, description, path = "/", image = "/og-image.jpg", jsonLd, noindex = false }) {
+export default function Seo({ title, description, keywords, path = "/", image = "/og-image.jpg", jsonLd, noindex = false }) {
   const url = `${SITE.url}${path === "/" ? "/" : path}`;
   const imageUrl = image.startsWith("http") ? image : `${SITE.url}${image}`;
   const schemas = [].concat(jsonLd || []);
@@ -13,6 +13,7 @@ export default function Seo({ title, description, path = "/", image = "/og-image
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
       {noindex ? (
         <meta name="robots" content="noindex, follow" />
       ) : (
@@ -48,7 +49,7 @@ export default function Seo({ title, description, path = "/", image = "/og-image
 
 /** Structured data describing the business — used on the home and contact pages. */
 export function businessSchema() {
-  const sameAs = Object.values(SITE.social).filter(Boolean);
+  const sameAs = [...Object.values(SITE.social), SITE.googleBusinessUrl].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "AccountingService",
@@ -69,10 +70,29 @@ export function businessSchema() {
       ...(SITE.address.postalCode ? { postalCode: SITE.address.postalCode } : {}),
       addressCountry: SITE.address.country,
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 28.6279,
+      longitude: 77.349,
+    },
+    hasMap: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.mapQuery)}`,
     areaServed: [
       { "@type": "City", name: "Ghaziabad" },
+      { "@type": "City", name: "Noida" },
+      { "@type": "City", name: "Greater Noida" },
+      { "@type": "City", name: "Delhi" },
+      { "@type": "Place", name: "Indirapuram, Ghaziabad" },
+      { "@type": "Place", name: "Vaishali, Ghaziabad" },
       { "@type": "Country", name: "India" },
     ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: SITE.phones[0].tel,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    },
+    ...(SITE.credentials.length ? { knowsAbout: SITE.credentials.map((c) => c.label) } : {}),
     priceRange: "₹₹",
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",

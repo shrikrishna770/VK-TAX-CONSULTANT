@@ -2,7 +2,7 @@ import Link from "next/link";
 import EmailText from "./EmailText";
 import Image from "next/image";
 import { MapPin, Clock, Phone, Mail } from "lucide-react";
-import { SITE, SERVICES, fullAddress, mapsDirectionsUrl } from "../data/site";
+import { SITE, SERVICES, SERVICE_COUNT, fullAddress, mapsDirectionsUrl } from "../data/site";
 
 const SOCIAL_LABELS = { facebook: "Facebook", linkedin: "LinkedIn", instagram: "Instagram" };
 
@@ -42,7 +42,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/services" className="accent-link">All 60+ Services &rarr;</Link>
+                <Link href="/services" className="accent-link">All {SERVICE_COUNT} Services &rarr;</Link>
               </li>
             </ul>
           </div>
@@ -52,7 +52,6 @@ export default function Footer() {
             <ul className="footer-list">
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/careers">Careers</Link></li>
-              <li><Link href="/#faq">FAQs</Link></li>
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
               <li><Link href="/terms">Terms of Engagement</Link></li>
             </ul>

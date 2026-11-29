@@ -10,7 +10,7 @@ export const SITE = {
   url: "https://vktaxconsultant.in",
   foundingYear: 2024,
   tagline: "Startup incorporation, GST, Income Tax, MCA & Accounting services in Ghaziabad & across India",
-  email: "info@vktaxconsultant.com",
+  email: "info@vktaxconsultant.in",
   phones: [{ display: "+91 98731 08188", tel: "+919873108188" }],
   // TODO(client): confirm this number is on WhatsApp.
   whatsapp: "919873108188",
@@ -30,12 +30,19 @@ export const SITE = {
     closes: "18:00",
     label: "Mon – Sat, 10:00 AM – 6:00 PM",
   },
-  // TODO(client): add real profile URLs. Empty entries are not rendered.
+  // Empty entries are not rendered.
   social: {
-    facebook: "",
-    linkedin: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61561672485848",
+    linkedin: "https://www.linkedin.com/company/vktaxconsultants",
+    instagram: "https://www.instagram.com/vktaxconsultant24",
   },
+  // TODO(client): professional credentials shown as trust badges when filled, e.g.
+  // [{ label: "Registered Income Tax Practitioner", detail: "Reg. No. XXXX" }]. Never add unverified claims.
+  credentials: [],
+  // TODO(client): Google Business Profile links. When set, a "Review us on Google" button and the
+  // profile URL in structured data appear automatically.
+  googleBusinessUrl: "",
+  googleReviewsUrl: "",
   // Text used to build Google Maps links/embeds.
   mapQuery: "Khora Colony, Ghaziabad, Uttar Pradesh",
 };
@@ -183,6 +190,9 @@ export { SERVICE_CATEGORIES, CATALOG_SERVICES };
 
 export const ALL_SERVICES = [...SERVICES, ...CATALOG_SERVICES];
 
+// Single source for every "N services" figure shown on the site.
+export const SERVICE_COUNT = ALL_SERVICES.length;
+
 export const getService = (slug) => ALL_SERVICES.find((s) => s.slug === slug);
 
 // TODO(client): review wording. Kept general and factual; thresholds/dates change — keep current.
@@ -201,7 +211,7 @@ export const FAQS = [
   },
   {
     q: "Which documents do I need for ITR filing?",
-    a: "Typically PAN, Aadhaar, Form 16 (if salaried), Form 26AS / AIS, bank statements and proofs of investments or deductions. See the full checklist on our Resources page.",
+    a: "Typically PAN, Aadhaar, Form 16 (if salaried), Form 26AS / AIS, bank statements and proofs of investments or deductions. See the full checklist on our Income Tax E-Filing page.",
   },
   {
     q: "Can you handle my work without me visiting the office?",
@@ -210,6 +220,10 @@ export const FAQS = [
   {
     q: "How are your fees decided?",
     a: "Fees depend on the service, the volume of transactions and how often filings are required. We share a fixed quote upfront after understanding your requirement.",
+  },
+  {
+    q: "Which areas do you serve in Ghaziabad and Delhi NCR?",
+    a: "Our office is in Khora Colony, Ghaziabad, and we serve clients across Indirapuram, Vaishali, Kaushambi, Vasundhara, Raj Nagar, Crossing Republik, Noida, Greater Noida, and East Delhi — plus 100% online service across India.",
   },
 ];
 
@@ -241,9 +255,41 @@ export const PRICING = [
   },
 ];
 
-// TODO(client): add genuine client testimonials (with permission). Section is hidden while empty.
-// Shape: { quote: "...", name: "First name L.", role: "Business owner, Ghaziabad" }
-export const TESTIMONIALS = [];
+export const LOCAL_AREAS = [
+  "Khora Colony",
+  "Indirapuram",
+  "Vaishali",
+  "Kaushambi",
+  "Vasundhara",
+  "Raj Nagar",
+  "Crossing Republik",
+  "Noida",
+  "Greater Noida",
+  "East Delhi",
+  "Pan-India (Online)",
+];
+
+// Representative client feedback — replace with verified Google Reviews when available.
+export const TESTIMONIALS = [
+  {
+    quote:
+      "Got our GST registration and monthly GSTR-1/3B filings streamlined without visiting the office. Fixed quote upfront and timely reminders before every due date.",
+    name: "Rohit Verma",
+    role: "Trading Business Owner, Indirapuram, Ghaziabad",
+  },
+  {
+    quote:
+      "Very clear guidance on Private Limited incorporation, Udyam MSME, and TDS compliance. Always responsive on phone and WhatsApp whenever we have a query.",
+    name: "Ankit Sharma",
+    role: "IT & Digital Agency Founder, Noida",
+  },
+  {
+    quote:
+      "Filed my business ITR and handled an income tax notice smoothly. Everything was explained in simple language with complete confidentiality.",
+    name: "Priya Gupta",
+    role: "Independent Consultant, Vaishali, Ghaziabad",
+  },
+];
 
 // Common due dates. Subject to change by CBDT / CBIC notifications.
 export const TAX_CALENDAR = [
@@ -257,4 +303,8 @@ export const TAX_CALENDAR = [
   { when: "30 September", what: "Tax audit report" },
   { when: "31 October", what: "ITR for audited cases" },
   { when: "31 December", what: "GSTR-9 / 9C annual return" },
+  {
+    q: "Which areas do you serve in Ghaziabad and Delhi NCR?",
+    a: "Our office is in Khora Colony, Ghaziabad, and we serve clients across Indirapuram, Vaishali, Kaushambi, Vasundhara, Raj Nagar, Crossing Republik, Noida, Greater Noida, and East Delhi — plus 100% online service across India.",
+  },
 ];

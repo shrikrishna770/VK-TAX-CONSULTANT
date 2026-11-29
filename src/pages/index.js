@@ -10,7 +10,7 @@ import Pricing from "../components/Pricing";
 import Testimonials from "../components/Testimonials";
 import FaqSection from "../components/FaqSection";
 import ComplianceTracker from "../components/ComplianceTracker";
-import { SITE, CATALOG_SERVICES, SERVICE_CATEGORIES, FAQS, whatsappUrl } from "../data/site";
+import { SITE, SERVICE_COUNT, SERVICE_CATEGORIES, LOCAL_AREAS, FAQS, whatsappUrl } from "../data/site";
 
 const PROCESS = [
   { step: "01", title: "Understand", desc: "A free consultation to understand your income, business structure and current compliance status.", icon: Search },
@@ -20,7 +20,7 @@ const PROCESS = [
 
 const HIGHLIGHTS = [
   { value: `Since ${SITE.foundingYear}`, label: "Serving Ghaziabad & Pan-India" },
-  { value: `${CATALOG_SERVICES.length}+`, label: `Services across ${SERVICE_CATEGORIES.length} categories` },
+  { value: `${SERVICE_COUNT}`, label: "Tax, registration & compliance services" },
   { value: "Mon – Sat", label: "Office open 6 days" },
   { value: "100% Online", label: "Share documents on WhatsApp / email" },
 ];
@@ -29,8 +29,9 @@ export default function Home() {
   return (
     <div className="home-wrapper">
       <Seo
-        title="VK Tax Consultant | GST, ITR, MCA & Startup Services"
-        description="Startup registration, MSME Udyam, GST, Income Tax (ITR), TDS, MCA filings and accounting services in Ghaziabad & across India."
+        title="Tax Consultant in Ghaziabad | GST, ITR & MCA | VK Tax"
+        description="Trusted tax consultant in Ghaziabad & Noida for GST registration & returns, ITR filing, TDS, company/LLP incorporation, MCA filings and accounting across India."
+        keywords="tax consultant in Ghaziabad, GST consultant Ghaziabad, ITR filing Ghaziabad, CA services Khora Colony, company registration Noida, TDS return filing, VK Tax Consultant"
         path="/"
         jsonLd={[websiteSchema(), businessSchema(), faqSchema(FAQS)]}
       />
@@ -132,7 +133,7 @@ export default function Home() {
               GST and payroll — our workflow stays transparent at every step.
             </p>
             <ul className="editorial-pillars">
-              <li><ShieldCheck size={16} aria-hidden="true" /> CA / CS &amp; tax practitioner oversight</li>
+              <li><ShieldCheck size={16} aria-hidden="true" /> Every filing reviewed before submission</li>
               <li><CheckCircle size={16} aria-hidden="true" /> Fixed quote shared before work begins</li>
               <li><Layers size={16} aria-hidden="true" /> 100% online document handling via WhatsApp &amp; email</li>
             </ul>
@@ -154,6 +155,67 @@ export default function Home() {
 
       <Pricing />
       <Testimonials />
+
+      {/* Local SEO & Trust Section */}
+      <section className="local-trust-section" aria-label="Local presence and client guarantees">
+        <div className="container local-trust-grid">
+          <div className="local-trust-card reveal">
+            <span className="eyebrow">Local Presence · Ghaziabad &amp; NCR</span>
+            <h2>Serving Ghaziabad, Noida &amp; Delhi NCR</h2>
+            <p>
+              Visit our office in <strong>Khora Colony, Ghaziabad</strong> or work with us 100% online via WhatsApp and
+              email from anywhere in India.
+            </p>
+            <div className="local-area-pills">
+              {LOCAL_AREAS.map((area) => (
+                <span key={area}>{area}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="local-trust-card reveal">
+            <span className="eyebrow">Trust &amp; Transparency</span>
+            <h2>Why businesses stay with us</h2>
+            <ul className="editorial-pillars">
+              <li><ShieldCheck size={16} aria-hidden="true" /> 100% confidential financial &amp; KYC document handling</li>
+              <li><CheckCircle size={16} aria-hidden="true" /> Fixed quote shared upfront — zero hidden charges</li>
+              <li><Layers size={16} aria-hidden="true" /> Filing acknowledgements &amp; challans shared promptly</li>
+              <li><Search size={16} aria-hidden="true" /> Direct phone &amp; WhatsApp access to your consultant</li>
+              {SITE.credentials.map((c) => (
+                <li key={c.label}><ShieldCheck size={16} aria-hidden="true" /> {c.label}{c.detail ? ` — ${c.detail}` : ""}</li>
+              ))}
+            </ul>
+            {SITE.googleReviewsUrl && (
+              <a className="outline-btn" href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer">
+                Review us on Google
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Keyword-rich overview for search + new visitors */}
+      <section className="container seo-overview reveal" aria-labelledby="overview-title">
+        <h2 id="overview-title" className="section-heading align-left">Tax Consultant in Ghaziabad for Individuals, Startups &amp; SMEs</h2>
+        <p>
+          {SITE.name} is a Ghaziabad-based tax and compliance practice. We help salaried individuals file{" "}
+          <Link href="/services/income-tax-e-filing">income tax returns</Link>, and help businesses with{" "}
+          <Link href="/services/gst-registration">GST registration</Link>,{" "}
+          <Link href="/services/gst-return-filing-by-accountant">monthly GST returns</Link> and{" "}
+          <Link href="/services/tds-return-filing">TDS filings</Link>.
+        </p>
+        <p>
+          Founders can register a <Link href="/services/private-limited-company">private limited company</Link>,{" "}
+          <Link href="/services/limited-liability-partnership">LLP</Link> or{" "}
+          <Link href="/services/proprietorship">proprietorship</Link>, get{" "}
+          <Link href="/services/udyam-registration">Udyam (MSME) registration</Link>, and keep{" "}
+          <Link href="/services/company-annual-filing">MCA annual filings</Link> and{" "}
+          <Link href="/services/bookkeeping">bookkeeping</Link> up to date. We serve Indirapuram, Vaishali, Kaushambi,
+          Vasundhara, Noida and the wider Delhi NCR in person, and clients across India online.{" "}
+          <Link href="/services">Browse all services</Link> or <Link href="/contact">contact us</Link> for a clear quote.
+        </p>
+      </section>
+
       <FaqSection faqs={FAQS} />
 
       {/* Consultation form */}

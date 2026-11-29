@@ -2142,3 +2142,60 @@
   color: var(--primary);
   min-width: 2.5rem;
 }
+
+/* Local SEO & Trust Guarantees */
+.local-trust-section {
+  padding: var(--section-y) 0;
+  background: var(--bg);
+}
+
+.local-trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 900px) {
+  .local-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.local-trust-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--card-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+
+.local-area-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+
+  span {
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+}

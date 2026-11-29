@@ -47,10 +47,9 @@ export default function ServicePage({ slug }) {
       : {}),
   };
 
-  const seoTitle =
-    service.title.length > 26
-      ? `${service.title} | ${SITE.name}`
-      : `${service.title} in Ghaziabad | ${SITE.name}`;
+  // Local keyword in every title where it fits within ~62 characters.
+  const withCity = `${service.title} in Ghaziabad | ${SITE.name}`;
+  const seoTitle = withCity.length <= 62 ? withCity : `${service.title} | ${SITE.name}`;
 
   // Keep meta descriptions within ~155 chars so search results do not truncate them mid-sentence.
   const fullDescription = `${service.short} Expert ${service.title} assistance from ${SITE.name} in Ghaziabad & across India.`;
@@ -62,6 +61,7 @@ export default function ServicePage({ slug }) {
       <Seo
         title={seoTitle}
         description={seoDescription}
+        keywords={`${service.title}, ${service.title} in Ghaziabad, ${service.title} Noida, ${service.title} online India, ${service.category || "Tax"} consultant Ghaziabad, ${SITE.name}`}
         path={path}
         jsonLd={[
           serviceSchema,

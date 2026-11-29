@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Shield, Clock, TrendingUp, Lock, Search, Layers, CheckCircle, CheckCircle2 } from "lucide-react";
 
 import Seo, { breadcrumbSchema } from "../components/Seo";
-import { SITE, CATALOG_SERVICES, SERVICE_CATEGORIES } from "../data/site";
+import { SITE, SERVICE_COUNT, SERVICE_CATEGORIES } from "../data/site";
 
 const PROCESS = [
   {
@@ -38,7 +38,8 @@ export default function About() {
     <div className="about-page">
       <Seo
         title="About VK Tax Consultant | Tax & Accounting Experts in Ghaziabad"
-        description="VK Tax Consultant is a Ghaziabad-based tax and accounting practice offering GST, income tax, TDS, payroll and bookkeeping services since 2024."
+        description="VK Tax Consultant is a Ghaziabad-based tax and accounting practice serving Indirapuram, Vaishali, Noida, Delhi NCR and pan-India clients since 2024."
+        keywords="about VK Tax Consultant, tax practitioner Ghaziabad, accounting firm Khora Colony, GST and ITR expert NCR"
         path="/about"
         image="/og-image.jpg"
         jsonLd={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])}
@@ -90,7 +91,7 @@ export default function About() {
               </p>
               <div className="stats-row">
                 <div className="stat-item">
-                  <div className="stat-value">{CATALOG_SERVICES.length}+</div>
+                  <div className="stat-value">{SERVICE_COUNT}</div>
                   <div className="stat-label">Specialized Services</div>
                 </div>
                 <div className="stat-item">

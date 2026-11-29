@@ -12,8 +12,9 @@ export default function Services() {
   return (
     <div className="services-page">
       <Seo
-        title="Startup, Registrations, GST, Income Tax & Compliance | VK Tax Consultant"
-        description="Explore startup incorporation, MSME Udyam, GST registration & returns, ITR filing, TDS, payroll and compliance services from VK Tax Consultant in Ghaziabad & India."
+        title="Tax & Compliance Services in Ghaziabad | VK Tax Consultant"
+        description="Explore startup incorporation, MSME Udyam, GST registration & returns, ITR filing, TDS, payroll and compliance services from VK Tax Consultant in Ghaziabad & Noida."
+        keywords="GST registration Ghaziabad, company registration Ghaziabad, ITR filing Noida, Udyam registration, TDS compliance, VK Tax Consultant services"
         path="/services"
         jsonLd={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])}
       />

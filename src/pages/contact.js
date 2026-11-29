@@ -5,7 +5,7 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Navigation } from "lucide-re
 
 import Seo, { businessSchema, breadcrumbSchema } from "../components/Seo";
 import LeadForm from "../components/LeadForm";
-import { SITE, SERVICE_CATEGORIES, getService, fullAddress, mapsEmbedUrl, mapsDirectionsUrl, whatsappUrl } from "../data/site";
+import { SITE, SERVICE_COUNT, SERVICE_CATEGORIES, getService, fullAddress, mapsEmbedUrl, mapsDirectionsUrl, whatsappUrl } from "../data/site";
 
 export default function Contact() {
   // Service pages link here with ?service=<slug> to preselect the dropdown.
@@ -15,8 +15,9 @@ export default function Contact() {
   return (
     <div className="contact-page">
       <Seo
-        title="Contact VK Tax Consultant | Tax Consultant in Ghaziabad"
-        description="Call, WhatsApp or send an enquiry to VK Tax Consultant for GST, ITR, TDS, payroll and accounting services in Ghaziabad. Office open Monday to Saturday."
+        title="Contact VK Tax Consultant | Tax Consultant in Ghaziabad & Noida"
+        description="Call, WhatsApp or send an enquiry to VK Tax Consultant in Khora Colony, Ghaziabad for GST, ITR, TDS, company registration & accounting across Delhi NCR & India."
+        keywords="VK Tax Consultant contact, tax consultant Khora Colony Ghaziabad, GST consultant near Indirapuram Vaishali Noida"
         path="/contact"
         jsonLd={[businessSchema(), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])]}
       />
@@ -138,7 +139,7 @@ export default function Contact() {
               </li>
             ))}
             <li>
-              <Link href="/services">View all 60+ services &rarr;</Link>
+              <Link href="/services">View all {SERVICE_COUNT} services &rarr;</Link>
             </li>
           </ul>
         </section>

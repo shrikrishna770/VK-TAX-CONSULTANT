@@ -412,3 +412,19 @@
     opacity: 0;
   }
 }
+/* Keyword-rich overview section */
+.seo-overview {
+  max-width: 880px;
+  padding-block: 56px 24px;
+}
+.seo-overview p {
+  margin-top: 14px;
+  color: var(--text-muted, #475569);
+  line-height: 1.75;
+}
+.seo-overview a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
